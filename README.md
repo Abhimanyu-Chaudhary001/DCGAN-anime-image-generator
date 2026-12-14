@@ -213,16 +213,6 @@ images (epoch averages).
 - **Limits:** at 64×64, with full scenes from 231 different shows, faces and bodies are often
   distorted and some samples remain abstract.
 
-### Next steps
-
-1. Stabilise the discriminator: **spectral normalisation + hinge loss**, keeping the transposed-conv generator.
-2. Alternatively, a lower discriminator learning rate (1e-4) or two generator steps per discriminator step.
-3. Train on a few visually consistent titles (`TITLES`) or on face crops for sharper characters.
-
-All per-epoch grids are in `outputs/`. Checkpoints for every 5th epoch are in `artifacts/checkpoints/`;
-sample from any of them with
-`python -m src.generate --weights artifacts/checkpoints/epoch_030.pt`.
-
 ## Reading training progress
 
 - `D(x)` drifting towards 1 while `D(G(z))` sits near 0 for many epochs means the
